@@ -13,6 +13,13 @@ const SPRITES = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprite
 export const animatedSpriteUrl = (id) => `${SPRITES}/other/showdown/${id}.gif`;
 export const stillSpriteUrl = (id) => `${SPRITES}/${id}.png`;
 
+// Images to try in order for a battle sprite: your Pokémon is seen from behind, the leader's from the front
+export function battleSprites(id, back) {
+  return back
+    ? [`${SPRITES}/other/showdown/back/${id}.gif`, `${SPRITES}/back/${id}.png`, animatedSpriteUrl(id), stillSpriteUrl(id)]
+    : [animatedSpriteUrl(id), stillSpriteUrl(id)];
+}
+
 export const displayName = (name) => name.replace(/-/g, " ");
 
 const FORM_PREFIXES = { mega: "Mega", primal: "Primal", gmax: "Gigantamax" };

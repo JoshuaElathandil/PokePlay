@@ -1,7 +1,9 @@
 // Every call to OUR backend (JSON Server) lives in this file.
 // The components never build URLs themselves; they just call these functions.
 
-const API_URL = "http://localhost:3000/team";
+const SERVER = "http://localhost:3000";
+const API_URL = `${SERVER}/team`;
+const BADGES_URL = `${SERVER}/badges`;
 
 async function request(url, options) {
   const response = await fetch(url, options);
@@ -40,6 +42,29 @@ export async function updateMember(id, changes) {
 // DELETE: DELETE /team/:id
 export async function deleteMember(id) {
   await request(`${API_URL}/${id}`, { method: "DELETE" });
+}
+
+// --- Badges: a second collection in db.json, same CRUD pattern ---
+
+// READ: every badge won so far
+export async function getBadges() {
+  const response = await request(BADGES_URL);
+  return response.json();
+}
+
+// CREATE: save a badge after beating a gym
+export async function addBadge(badge) {
+  const response = await request(BADGES_URL, {
+    method: "POST",
+    headers: jsonHeaders,
+    body: JSON.stringify(badge),
+  });
+  return response.json();
+}
+
+// DELETE: used by "Reset badges"
+export async function deleteBadge(id) {
+  await request(`${BADGES_URL}/${id}`, { method: "DELETE" });
 }
 
 // --- PokéAPI (someone else's backend, read-only) ---

@@ -20,7 +20,7 @@
         "dark"
       ],
       "nickname": "greninja",
-      "level": 42,
+      "level": 74,
       "id": "HPdWs9RWOs8",
       "mega": null
     },
@@ -32,7 +32,7 @@
         "rock"
       ],
       "nickname": "aggron",
-      "level": 52,
+      "level": 70,
       "id": "VdJLBHV3qDM",
       "mega": null
     },
@@ -43,7 +43,7 @@
         "psychic"
       ],
       "nickname": "mewtwo",
-      "level": 54,
+      "level": 70,
       "id": "KGJ-R6NmIv0",
       "mega": {
         "pokemonId": 10043,
@@ -61,7 +61,7 @@
         "electric"
       ],
       "nickname": "pikachu",
-      "level": 34,
+      "level": 72,
       "id": "BAwRqiCRq4U",
       "gmax": {
         "pokemonId": 10199,
@@ -70,6 +70,35 @@
           "electric"
         ]
       }
+    },
+    {
+      "pokemonId": 445,
+      "species": "garchomp",
+      "types": [
+        "dragon",
+        "ground"
+      ],
+      "nickname": "garchomp",
+      "level": 72,
+      "id": "x9zMQne7MN0"
+    }
+  ],
+  "badges": [
+    {
+      "gymId": "kanto-1",
+      "badge": "Boulder",
+      "leader": "Brock",
+      "region": "Kanto",
+      "earnedAt": "2026-12-22T11:27:38.255Z",
+      "id": "jmk23I3C0fE"
+    },
+    {
+      "gymId": "kalos-8",
+      "badge": "Iceberg",
+      "leader": "Wulfric",
+      "region": "Kalos",
+      "earnedAt": "2026-12-22T11:28:07.402Z",
+      "id": "3WdSfSDc6a4"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
