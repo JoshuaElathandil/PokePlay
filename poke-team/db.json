@@ -115,6 +115,14 @@
       "region": "Kalos",
       "earnedAt": "2026-12-22T11:31:44.580Z",
       "id": "8ZdJs1uBcGw"
+    },
+    {
+      "gymId": "kanto-8",
+      "badge": "Earth",
+      "leader": "Team Rocket",
+      "region": "Kanto",
+      "earnedAt": "2026-12-22T12:04:13.228Z",
+      "id": "vUM0XxVmJio"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
