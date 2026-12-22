@@ -1,0 +1,535 @@
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 3rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.6rem;
+  letter-spacing: -0.02em;
+  color: #e3350d;
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+  color: #718096;
+}
+
+code {
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  background: #e5e9f0;
+  font-size: 0.9em;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  padding: 0.45rem 0.85rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #1d2433;
+  transition: transform 0.1s, border-color 0.2s, background 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--type-color, #e3350d);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.btn--primary {
+  border-color: #e3350d;
+  background: #e3350d;
+  color: #fff;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: #c22d0b;
+  border-color: #c22d0b;
+}
+
+.btn--danger:hover:not(:disabled) {
+  border-color: #c22d0b;
+  background: #fdecea;
+}
+
+/* ---------- Add form ---------- */
+
+.add-form {
+  margin-bottom: 2rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(29, 36, 51, 0.08);
+}
+
+.add-form h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.add-form__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr 90px;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.add-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #718096;
+}
+
+.add-form input,
+.edit-form input {
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  border: 2px solid #d5dbe5;
+  border-radius: 12px;
+  background: #fff;
+  color: #1d2433;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.add-form input:focus,
+.edit-form input:focus {
+  border-color: #e3350d;
+}
+
+.form-error {
+  margin: 0.6rem 0 0;
+  font-weight: 600;
+  color: #c22d0b;
+}
+
+/* ---------- Team grid ---------- */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.team-card,
+.empty-slot {
+  min-height: 300px;
+  border-radius: 20px;
+}
+
+.team-card {
+  --type-color: #888;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 1rem 1.25rem;
+  text-align: center;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--type-color) 28%, white) 0%, #fff 60%);
+  box-shadow: 0 8px 24px rgba(29, 36, 51, 0.1);
+  animation: pop-in 0.35s ease-out;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(29, 36, 51, 0.16);
+}
+
+.team-card.is-busy {
+  opacity: 0.6;
+}
+
+.team-card__stage {
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.team-card__stage img {
+  max-width: 140px;
+  max-height: 120px;
+  image-rendering: pixelated;
+  transform: scale(1.4);
+  transform-origin: bottom center;
+}
+
+.team-card__stage img {
+  animation: pop-in 0.4s ease-out;
+}
+
+.team-card__nickname {
+  margin: 0.75rem 0 0;
+  font-size: 1.35rem;
+  text-transform: capitalize;
+}
+
+/* ---------- Evolution ---------- */
+
+.team-card {
+  position: relative;
+}
+
+.form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.form-buttons:empty {
+  display: none;
+}
+
+/* ---------- Mega Evolution ---------- */
+
+.btn--mega:not(:disabled) {
+  border-color: #b47cff;
+  background: linear-gradient(90deg, #f3e8ff, #e0f2ff, #fff1e0, #f3e8ff);
+  background-size: 300% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Rainbow border while Mega Evolved: the normal card background fills the inside
+   (padding-box) and a spinning rainbow fills only the border (border-box) */
+.team-card.is-mega {
+  border: 3px solid transparent;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--type-color) 28%, white) 0%, #fff 60%) padding-box,
+    conic-gradient(from var(--spin), #ff4d6d, #ffb703, #8ac926, #1982c4, #6a4c93, #ff4d6d) border-box;
+  animation: pop-in 0.35s ease-out, spin-border 3s linear infinite;
+}
+
+@property --spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.form-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.form-badge--mega {
+  background: linear-gradient(90deg, #6a4c93, #1982c4);
+}
+
+.form-badge--gmax {
+  background: linear-gradient(90deg, #e0115f, #ff4d6d);
+}
+
+/* Mega animation: the sprite flashes through every colour */
+.team-card.is-transforming-mega .team-card__stage img {
+  animation: mega-flash 0.5s linear infinite;
+}
+
+.team-card.is-transforming-mega {
+  box-shadow: 0 0 0 3px #fff, 0 0 50px 12px #b47cff;
+}
+
+.evolve-option--wide {
+  width: 120px;
+}
+
+/* ---------- Gigantamax ---------- */
+
+.btn--gmax:not(:disabled) {
+  border-color: #e0115f;
+  background: linear-gradient(90deg, #ffe3ec, #fff, #ffe3ec);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* Gigantamax animation: the sprite swells up while glowing red */
+.team-card.is-transforming-gmax .team-card__stage img,
+.team-card.is-transforming-dynamax .team-card__stage img {
+  animation: gmax-grow 0.6s ease-in-out infinite alternate;
+}
+
+.team-card.is-transforming-gmax,
+.team-card.is-transforming-dynamax {
+  box-shadow: 0 0 0 3px #ff4d6d, 0 0 50px 14px #e0115f;
+}
+
+/* While Gigantamaxed or Dynamaxed: a giant sprite, red Dynamax clouds behind it, and a pulsing red glow */
+.team-card.is-gmax,
+.team-card.is-dynamax {
+  animation: pop-in 0.35s ease-out, gmax-pulse 2s ease-in-out infinite;
+}
+
+.team-card.is-gmax .team-card__stage,
+.team-card.is-dynamax .team-card__stage {
+  height: 180px; /* taller stage so the giant sprite doesn't burst out of the card */
+  width: 100%;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 30% 85%, rgba(224, 17, 95, 0.35), transparent 55%),
+    radial-gradient(ellipse at 75% 80%, rgba(255, 77, 109, 0.35), transparent 50%);
+}
+
+.team-card.is-gmax .team-card__stage img,
+.team-card.is-dynamax .team-card__stage img {
+  transform: scale(1.7);
+  filter: drop-shadow(0 0 10px rgba(224, 17, 95, 0.7));
+}
+
+.btn--evolve.is-ready {
+  border-color: #f6c945;
+  background: linear-gradient(90deg, #fff8e1, #fff, #fff8e1);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+.evolve-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.evolve-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 70px;
+  padding: 0.2rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.evolve-option:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #f6c945;
+}
+
+.evolve-option:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.evolve-option img {
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
+}
+
+.evolve-option__name {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.evolve-option__req {
+  font-size: 0.6rem;
+  color: #718096;
+  text-transform: capitalize;
+}
+
+/* While evolving the sprite turns into a glowing white silhouette that pulses */
+.team-card.is-transforming-evolve .team-card__stage img {
+  animation: evolve-flash 0.45s ease-in-out infinite alternate;
+}
+
+.team-card.is-transforming-evolve {
+  box-shadow: 0 0 0 3px #fff, 0 0 40px 8px color-mix(in srgb, var(--type-color) 60%, white);
+}
+
+.evolving-text {
+  margin: 1.25rem 0 0;
+  font-weight: 700;
+  animation: blink 0.9s steps(2, start) infinite;
+}
+
+.evolve-banner {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  right: 0.6rem;
+  z-index: 2;
+  padding: 0.4rem 0.6rem;
+  border-radius: 12px;
+  background: #1d2433;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  animation: drop-in 0.35s ease-out;
+}
+
+.team-card__species {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.5rem;
+  color: #718096;
+  text-transform: capitalize;
+}
+
+.level {
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: #1d2433;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  animation: bounce 0.4s ease-out;
+}
+
+.types {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.type {
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+.team-card__buttons {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: auto;
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.edit-form label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: #718096;
+}
+
+/* ---------- Empty slots ---------- */
+
+.empty-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 3px dashed #cfd6e2;
+  color: #a0aec0;
+  font-weight: 600;
+}
+
+.empty-slot__ball {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 4px solid #cfd6e2;
+  background: linear-gradient(180deg, #e7ebf2 0 46%, #cfd6e2 46% 54%, #f5f7fa 54%);
+}
+
+/* ---------- Status ---------- */
+
+.status {
+  text-align: center;
+  color: #718096;
+}
+
+.status--error {
+  padding: 1rem;
+  border-radius: 14px;
+  background: #fdecea;
+  color: #c22d0b;
+  font-weight: 600;
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.9); }
+}
+
+@keyframes evolve-flash {
+  from { filter: brightness(0) invert(1) drop-shadow(0 0 6px #fff); transform: scale(1.3); }
+  to { filter: brightness(0) invert(1) drop-shadow(0 0 16px #fff); transform: scale(1.6); }
+}
+
+@keyframes mega-flash {
+  from { filter: brightness(1.8) hue-rotate(0deg) drop-shadow(0 0 12px #fff); transform: scale(1.5); }
+  to { filter: brightness(1.8) hue-rotate(360deg) drop-shadow(0 0 12px #fff); transform: scale(1.5); }
+}
+
+@keyframes gmax-grow {
+  from { filter: brightness(1.4) drop-shadow(0 0 8px #ff4d6d); transform: scale(1.4); }
+  to { filter: brightness(1.8) drop-shadow(0 0 24px #e0115f); transform: scale(2.1); }
+}
+
+@keyframes gmax-pulse {
+  50% { box-shadow: 0 0 0 3px #ff4d6d, 0 10px 40px 6px rgba(224, 17, 95, 0.45); }
+}
+
+@keyframes spin-border {
+  to { --spin: 360deg; }
+}
+
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+@keyframes blink {
+  to { visibility: hidden; }
+}
+
+@keyframes drop-in {
+  from { opacity: 0; transform: translateY(-10px); }
+}
+
+@keyframes bounce {
+  40% { transform: scale(1.4); background: #f6c945; color: #1d2433; }
+}
+
+@media (max-width: 600px) {
+  .add-form__fields { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

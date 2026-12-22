@@ -1,0 +1,20 @@
+# Installed packages: anyone can get them back with `npm install`
+node_modules/
+
+# Build output: recreated with `npm run build`
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS clutter
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Secrets (none yet, but never commit these)
+.env
+.env.*

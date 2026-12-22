@@ -1,0 +1,76 @@
+{
+  "team": [
+    {
+      "pokemonId": 643,
+      "species": "reshiram",
+      "types": [
+        "dragon",
+        "fire"
+      ],
+      "nickname": "reshiram",
+      "level": 80,
+      "id": "buiSspPRCM0",
+      "dynamax": null
+    },
+    {
+      "pokemonId": 658,
+      "species": "greninja",
+      "types": [
+        "water",
+        "dark"
+      ],
+      "nickname": "greninja",
+      "level": 42,
+      "id": "HPdWs9RWOs8",
+      "mega": null
+    },
+    {
+      "pokemonId": 306,
+      "species": "aggron",
+      "types": [
+        "steel",
+        "rock"
+      ],
+      "nickname": "aggron",
+      "level": 52,
+      "id": "VdJLBHV3qDM",
+      "mega": null
+    },
+    {
+      "pokemonId": 150,
+      "species": "mewtwo",
+      "types": [
+        "psychic"
+      ],
+      "nickname": "mewtwo",
+      "level": 54,
+      "id": "KGJ-R6NmIv0",
+      "mega": {
+        "pokemonId": 10043,
+        "name": "mewtwo-mega-x",
+        "types": [
+          "psychic",
+          "fighting"
+        ]
+      }
+    },
+    {
+      "pokemonId": 25,
+      "species": "pikachu",
+      "types": [
+        "electric"
+      ],
+      "nickname": "pikachu",
+      "level": 34,
+      "id": "BAwRqiCRq4U",
+      "gmax": {
+        "pokemonId": 10199,
+        "name": "pikachu-gmax",
+        "types": [
+          "electric"
+        ]
+      }
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
