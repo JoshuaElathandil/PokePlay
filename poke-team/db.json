@@ -60,7 +60,7 @@
       "types": [
         "electric"
       ],
-      "nickname": "pikachu",
+      "nickname": "Sparky",
       "level": 72,
       "id": "BAwRqiCRq4U",
       "gmax": {
@@ -99,6 +99,22 @@
       "region": "Kalos",
       "earnedAt": "2026-12-22T11:28:07.402Z",
       "id": "3WdSfSDc6a4"
+    },
+    {
+      "gymId": "hoenn-8",
+      "badge": "Rain",
+      "leader": "Juan",
+      "region": "Hoenn",
+      "earnedAt": "2026-12-22T11:31:07.954Z",
+      "id": "-THLXrfRpss"
+    },
+    {
+      "gymId": "kalos-4",
+      "badge": "Plant",
+      "leader": "Ramos",
+      "region": "Kalos",
+      "earnedAt": "2026-12-22T11:31:44.580Z",
+      "id": "8ZdJs1uBcGw"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

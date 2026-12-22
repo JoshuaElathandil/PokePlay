@@ -18,3 +18,6 @@ Thumbs.db
 # Secrets (none yet, but never commit these)
 .env
 .env.*
+
+# Reference notes copied from the web (not part of the apps)
+gym-battles.txt
